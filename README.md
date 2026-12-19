@@ -8,10 +8,10 @@
 
 **Sixth Sense** is a standalone, tactile-first bicycle Advanced Driver Assistance System (ADAS) developed for **EN1190: Engineering Design Project** at the Department of Electronic & Telecommunication Engineering, University of Moratuwa.
 
-The system uses a rear-mounted 24 GHz FMCW millimeter-wave radar to track overtaking vehicles in real time and routes directional warnings to handlebar-mounted Eccentric Rotating Mass (ERM) haptic actuators and indicator LEDs, eliminating the need for visual displays or acoustic alarms.
+The system uses a rear-mounted 24 GHz FMCW millimeter-wave radar to track overtaking vehicles in real time and routes directional warnings to handlebar-mounted Eccentric Rotating Mass (ERM) haptic actuators and indicator LEDs—eliminating the need for visual displays or acoustic alarms.
 
 <p align="center">
-  <img src="media/final_prototype.png" width="85%" alt="Sixth Sense Final Prototype Mounted on Bicycle">
+  <img width="1536" height="1024" alt="Github_Cover" src="https://github.com/user-attachments/assets/bde24231-53fd-4e80-b457-1d2c3f503a56" />
 </p>
 
 **Project Media & Documentation:**
@@ -114,13 +114,17 @@ Implemented in C++ (`firmware/sixth_sense/sixth_sense.ino`) on Core 1 with Wi-Fi
 
 ---
 
-## Mechanical Design
+## Mechanical Design & Final Prototype
 
 All enclosures and mounting brackets were modeled in **SolidWorks** (`mechanical/solidworks/`) and 3D-printed in PETG with M3 heat-set inserts and stainless-steel fasteners.
 
 | Exploded Assembly | Engineering Drawings |
 | :---: | :---: |
 | <img src="media/exploded.png" width="420" alt="Exploded CAD Assembly"> | <img src="media/drawings.png" width="420" alt="SolidWorks Engineering Drawings"> |
+
+<p align="center">
+  <img src="media/final_prototype.png" width="85%" alt="Sixth Sense Final Prototype Mounted on Bicycle">
+</p>
 
 ---
 
