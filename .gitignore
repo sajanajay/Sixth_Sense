@@ -1,0 +1,22 @@
+# Altium Designer
+History/
+__Previews/
+Project Logs for */
+*.PrjPcbStructure
+*.LOG
+
+# LTspice generated outputs
+*.raw
+*.log
+*.fft
+*.net
+
+# SolidWorks lock/temp files
+~$*.SLDPRT
+~$*.SLDASM
+~$*.SLDDRW
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
