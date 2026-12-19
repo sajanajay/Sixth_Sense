@@ -1,360 +1,176 @@
-<div align="center">
+# Sixth Sense — 24 GHz mmWave Rear-Collision Warning System for Cyclists
 
-# 🚴 Sixth Sense
+![ESP32](https://img.shields.io/badge/MCU-ESP32--WROOM--32E-red)
+![Radar](https://img.shields.io/badge/Sensor-HLK--LD2451%2024GHz%20FMCW-blue)
+![PCB](https://img.shields.io/badge/PCB-Altium%20Designer%20(2--Layer)-green)
+![CAD](https://img.shields.io/badge/CAD-SolidWorks%20%7C%20PETG-orange)
+![Module](https://img.shields.io/badge/UoM%20ENTC-EN1190-lightgrey)
 
-### Intelligent Rear-Collision Warning System for Cyclists
+**Sixth Sense** is a standalone, tactile-first bicycle Advanced Driver Assistance System (ADAS) developed for **EN1190: Engineering Design Project** at the Department of Electronic & Telecommunication Engineering, University of Moratuwa.
 
-*A radar-powered embedded safety system that gives cyclists a new sense of awareness through intuitive haptic feedback.*
+The system uses a rear-mounted 24 GHz FMCW millimeter-wave radar to track overtaking vehicles in real time and routes directional warnings to handlebar-mounted Eccentric Rotating Mass (ERM) haptic actuators and indicator LEDs—eliminating the need for visual displays or acoustic alarms.
 
-<img width="1536" height="1024" alt="Github_Cover" src="https://github.com/user-attachments/assets/bde24231-53fd-4e80-b457-1d2c3f503a56" />
+<p align="center">
+  <img width="1536" height="1024" alt="Github_Cover" src="https://github.com/user-attachments/assets/bde24231-53fd-4e80-b457-1d2c3f503a56" />
+</p>
 
-
-**Engineering Design Project**
-
-Department of Electronic & Telecommunication Engineering  
-University of Moratuwa
-
-![ESP32](https://img.shields.io/badge/ESP32-Embedded-red)
-![Radar](https://img.shields.io/badge/24GHz-mmWave-blue)
-![PCB](https://img.shields.io/badge/Custom-PCB-success)
-![SolidWorks](https://img.shields.io/badge/SolidWorks-CAD-orange)
-![Status](https://img.shields.io/badge/Status-Prototype-green)
-
-</div>
+**Project Media & Documentation:**
+[Field Demonstration Video](https://drive.google.com/file/d/1ffC6w6P3MY6zFnOaW4FhN-ex5IwfBISE/view?usp=drive_link) |
+[PCB Functionality Testing](https://drive.google.com/drive/folders/12CS2pHYX-PVSih4xlRxphCRVApFPQM8z?usp=sharing) |
+[Final Technical Report](docs/Sixth_Sense_Final_Report.pdf) |
+[Final Presentation](docs/Sixth_Sense_Final_Presentation.pdf) |
+[Project Pitch](docs/Sixth_Sense_Project_Pitch.pdf)
 
 ---
 
-# The Problem
+## System Specifications
 
-Every cyclist knows the feeling.
-
-You're riding with your eyes fixed ahead.
-
-Then...
-
-A vehicle approaches rapidly from behind.
-
-Do you look over your shoulder?
-
-Do you trust your hearing?
-
-Do you hope nothing is beside you?
-
-That split second of uncertainty is exactly where accidents happen.
-
-**Sixth Sense was created to eliminate that uncertainty.**
+| Parameter | Specification |
+|---|---|
+| **Radar Sensor** | Hi-Link HLK-LD2451 (24.00–24.25 GHz ISM FMCW, up to 10 simultaneous targets) |
+| **Detection Envelope** | 0–35 m linear rear corridor, ±40° horizontal FOV |
+| **Microcontroller** | ESP32-WROOM-32E (Dual-core 240 MHz Xtensa LX6, Wi-Fi/BLE disabled) |
+| **Telemetry Interface** | 115200 baud UART (native 3.3 V CMOS logic) |
+| **Power Supply** | Removable 2S 18650 Li-Ion pack (7.4 V nominal / 8.4 V peak, 3200 mAh) |
+| **Power Regulation** | XL4015 5 V switching buck (~85% efficiency) → TLV1117-33 3.3 V LDO |
+| **Estimated Runtime** | ~19.2 hours continuous (2880 mAh usable above 6.2 V cutoff @ 150 mA design draw) |
+| **Actuators** | 2× RK-370 ERM DC motors (1 kHz hardware `ledc` PWM) + parallel 5 mm red LEDs |
+| **Enclosure Material** | 3D-printed PETG (~80 °C glass transition temperature for outdoor thermal stability) |
+| **Total System Mass** | ~385 g (Central Unit: 240 g, Rear Sensor: 65 g, Haptic Units + Harness: 80 g) |
 
 ---
 
-# Introducing Sixth Sense
+## Architecture Overview
 
-Sixth Sense is a radar-assisted cyclist safety system that continuously monitors approaching traffic behind the rider and instantly communicates danger through directional haptic feedback.
-
-Instead of distracting screens or loud warning sounds, the system speaks through touch.
-
-Left side approaching?
-
-👉 Left handlebar vibrates.
-
-Right side approaching?
-
-👉 Right handlebar vibrates.
-
-Directly behind?
-
-👉 Both handlebars respond.
-
-The rider never needs to take their eyes off the road.
-
----
-
-# Demo
-
-## 🎥 Demo
-
-<p align="center">
-  <a href="https://drive.google.com/file/d/1ffC6w6P3MY6zFnOaW4FhN-ex5IwfBISE/view?usp=drive_link">
-    <img src="assets/images/demo_thumbnail.png" width="90%" alt="Watch Demo">
-  </a>
-</p>
-
-## 🎥 PCB Functionality Testing
-
-<p align="center">
-  <a href="https://drive.google.com/drive/folders/12CS2pHYX-PVSih4xlRxphCRVApFPQM8z?usp=sharing">
-    <img src="assets/images/testing_thumbnail.png" width="90%" alt="Watch Testing">
-  </a>
-</p>
-
-<p align="center">
-<b>▶ Click the image above to watch the demonstration</b>
-</p>
-# Product Showcase
-
-## Complete System
-
-
-![](assets/images/exploded.png)
-
-
-
-## Mounted on Bicycle
-
-![](assets/images/final_prototype.png)
-
-
-# Key Features
-
-✔ 24 GHz FMCW mmWave Radar
-
-✔ Intelligent Rear Vehicle Detection
-
-✔ Real-Time Embedded Processing
-
-✔ Directional Haptic Feedback
-
-✔ Visual LED Warning System
-
-✔ Custom Designed PCB
-
-✔ ESP32 Embedded Platform
-
-✔ Battery Powered
-
-✔ Modular Hardware Design
-
-✔ Custom CAD Enclosures
-
-✔ 3D Printed Prototype
-
-✔ Lightweight Bicycle Integration
-
-
-# How It Works
+To isolate 24 GHz RF sensing from inductive motor switching noise and balance frame weight, the hardware is partitioned into three wired subsystems connected via polarized 2.00 mm JST harnesses:
 
 ```text
-          Vehicle
-
-             │
-
-             ▼
-
-      24 GHz Radar Sensor
-
-             │
-
-             ▼
-
-      ESP32 Embedded System
-
-             │
-
-   Threat Evaluation Logic
-
-             │
-
-    ┌────────┴────────┐
-
-    ▼                 ▼
-
- Left Handle     Right Handle
-
- Haptic Unit     Haptic Unit
-
-    ▼                 ▼
-
- Rider receives intuitive tactile warning
++--------------------------+   115200 baud UART   +-----------------------------------+
+|    Rear Sensor Block     | -------------------> |       Central Control Unit        |
+|  HLK-LD2451 24 GHz FMCW  |                      |  ESP32-WROOM-32E (Custom 2L PCB)  |
+|   Saddle-rail mounted    | <----- 5.0 V ------- |  2S 18650 -> XL4015 -> TLV1117-33 |
++--------------------------+                      +-----------------+-----------------+
+                                                                    |
+                                                 1 kHz Hardware PWM (AO3400A MOSFETs)
+                                                        +-----------+-----------+
+                                                        v                       v
+                                            +-----------------------+ +-----------------------+
+                                            |   Left Haptic Unit    | |   Right Haptic Unit   |
+                                            |  RK-370 ERM + LED     | |  RK-370 ERM + LED     |
+                                            |   (Angle > +7 deg)    | |   (Angle < -7 deg)    |
+                                            +-----------------------+ +-----------------------+
+                                            (Both units fire for direct rear within [-7, +7] deg)
 ```
 
-
-
-# System Architecture
-
-
-
-![](assets/images/system_architecture.png)
-
-
-
-# Hardware Overview
-
-## Rear Radar Module
-
-Captures approaching vehicles using 24 GHz FMCW radar technology.
-
-📷
-
-![](assets/images/rear_sensor.jpg)
-
-## Central Processing Unit
-
-The brain of the system.
-
-Contains
-
-- ESP32
-- Custom PCB
-- Power Electronics
-- Battery
-- Firmware
-
-
-
-![](assets/images/central_unit.jpg)
-
-
-
-
-## Haptic Feedback Units
-
-Mounted beside both brake levers to provide intuitive directional warnings.
-
-
-![](assets/images/haptic_units.png)
-
-# Electronics
-
-## Custom PCB
-
-Professional two-layer PCB designed specifically for Sixth Sense.
-
-### Schematic
-
-![](assets/images/schematic.png)
-
-### PCB Layout
-
-![](assets/images/pcb_layout.png)
-
-### 3D PCB
-
-![](assets/images/pcb3d.png)
-
-# Mechanical Design
-
-Designed completely in **SolidWorks**
-
-## Initial Concepts
-
-![](assets/images/concepts.png)
-
-## Engineering Drawings
-
-![](assets/images/drawings.png)
-
-## Exploded Assembly
-![](assets/images/system_architecture.png)
-
-## CAD Assembly
-
-![](assets/images/system_architecture.png)
-
-
-
-## Final Assembly
-
-![](assets/images/final_prototype.png)
-
-# Built With
-
-| Category | Technology |
-|------------|------------|
-| MCU | ESP32 |
-| Sensor | 24 GHz mmWave Radar |
-| Programming | Arduino C++ |
-| PCB | Altium Designer |
-| CAD | SolidWorks |
-| Manufacturing | 3D Printing |
+| Rear Sensor Block | Central Control Unit | Handlebar Haptic Units |
+| :---: | :---: | :---: |
+| <img src="media/rear_sensor.jpg" width="260" alt="Rear Sensor Block"> | <img src="media/central_unit.jpg" width="260" alt="Central Control Unit"> | <img src="media/haptic_units.png" width="260" alt="Handlebar Haptic Units"> |
+| 90 × 56 × 23 mm, tilt-adjustable saddle-rail mount | 190 × 87 × 37.5 mm, top-tube mounted PCB + battery hub | Clamped beside brake levers for palm tactile + peripheral visual alert |
 
 ---
 
-# Repository Structure
+## Hardware & PCB Design
 
-```
-SixthSense/
+The control board was designed in **Altium Designer** as a 2-layer PCB (schematic, layout, BOM, and Gerber X2 fabrication outputs are located in `hardware/`).
 
-│
+* **Cascaded Power Delivery:** Stepping 8.4 V directly to 5.0 V linearly at 300 mA RF burst loads dissipates ~1.02 W as heat inside a sealed enclosure. An external XL4015 buck converter steps 8.4 V down to 5.0 V for the radar at ~85% efficiency, followed by an onboard TLV1117-33 LDO to deliver a low-ripple 3.3 V rail to the ESP32 and its ADC.
+* **Low-Side Motor Switching:** Dual AO3400A N-channel MOSFETs ($V_{gs(th)} \approx 1.4\text{ V}$, 5 A continuous rating) saturate cleanly from 3.3 V GPIO pins (`IO26`, `IO27`) to drive the 300 mA RK-370 motors.
+* **Circuit Protection:** SS34 Schottky flyback diodes clamp inductive back-EMF across both motor channels, ESD5Z3.3T1G TVS diodes guard user-facing UART/button lines, and an RGEF500 resettable PPTC fuse protects the main 8.4 V screw-terminal input.
+* **Battery Telemetry:** A 20 kΩ / 10 kΩ voltage divider scales the 2S pack ($V_{adc} = V_{bat}/3$, max 2.8 V at 8.4 V) into `IO34`, triggering a low-battery warning blink below 6.2 V.
 
-├── Firmware/
-│
-├── PCB/
-│
-├── CAD/
-│
-├── Documentation/
-│
-├── assets/
-│
-├── Images/
-│
+### Schematic & Layout
+
+<p align="center">
+  <img src="media/pcb/pcb_schematic.png" width="90%" alt="Sixth Sense Main Schematic">
+</p>
+
+| PCB 3D View | Top Copper Layer | Bottom Copper Layer |
+| :---: | :---: | :---: |
+| <img src="media/pcb/pcb_3d_top_view.png" width="270" alt="PCB 3D Top View"> | <img src="media/pcb/pcb_top_layer.png" width="270" alt="PCB Top Layer"> | <img src="media/pcb/pcb_bottom_layer.png" width="270" alt="PCB Bottom Layer"> |
+
+---
+
+## Firmware & Threat Evaluation
+
+Implemented in C++ (`firmware/sixth_sense/sixth_sense.ino`) on Core 1 with Wi-Fi and Bluetooth radios disabled:
+
+* **Non-Blocking UART State Machine:** Parses 115200 baud multi-target frames byte-by-byte (`SYNC_HEADER` → `READ_LENGTH` → `READ_PAYLOAD` → `SYNC_FOOTER`) with zero `delay()` blocking, supervised by a 5-second hardware watchdog (`esp_task_wdt`).
+* **Stale-Buffer Purge Tripwire:** If the UART FIFO exceeds 512 bytes under heavy traffic, the buffer is immediately flushed and resynchronized to the newest frame header.
+* **Spatial & Velocity Classification:**
+
+| Condition | Classification | Haptic Output |
+|---|---|---|
+| Closing speed `< 5 km/h` | Ignored (road clutter / bumps) | Off |
+| Closing speed `5–9 km/h` | Level 1 — Slow Threat | 20% PWM (250 ms pulse) |
+| Closing speed `≥ 10 km/h` | Level 2 — Fast Threat | 40% PWM (250 ms pulse) |
+| Approach angle `> +7°` / `< -7°` / `[-7°, +7°]` | Left / Right / Center | Left / Right / Both units |
+
+* **Confidence Filter:** Independent per-zone hit counters require 2 consecutive valid frames (`REQUIRED_HITS = 2`) before firing and decrement by 1 (rather than resetting to zero) on single-frame RF dropouts.
+
+### Key Engineering Pivots from Field Testing
+
+1. **Abandoning Time-to-Collision (TTC) for Absolute Velocity:** Initial road tests showed curved plastic motorcycle fairings exhibit a low 24 GHz Radar Cross Section (RCS), delaying lock-on until close range. Waiting to compute $TTC = d/v$ caused late alerts. Switching to immediate closing-velocity evaluation maximized rider reaction time regardless of detection range.
+2. **Replacing Continuous Vibration with Edge-Triggered Pulses:** Continuous actuation during slow urban trailing caused tactile numbness and alarm fatigue. Firmware was redesigned to fire a 250 ms edge-triggered pulse on threat entry or speed escalation, followed by a 1-second periodic reminder pulse while a vehicle remains trailing.
+
+---
+
+## Mechanical Design & Final Prototype
+
+All enclosures and mounting brackets were modeled in **SolidWorks** (`mechanical/solidworks/`) and 3D-printed in PETG with M3 heat-set inserts and stainless-steel fasteners.
+
+| Exploded Assembly | Engineering Drawings |
+| :---: | :---: |
+| <img src="media/exploded.png" width="420" alt="Exploded CAD Assembly"> | <img src="media/drawings.png" width="420" alt="SolidWorks Engineering Drawings"> |
+
+<p align="center">
+  <img src="media/final_prototype.png" width="85%" alt="Sixth Sense Final Prototype Mounted on Bicycle">
+</p>
+
+---
+
+## Repository Structure
+
+```text
+Sixth_Sense/
+├── docs/                           # Final report, presentation deck, project pitch
+├── firmware/
+│   └── sixth_sense/                # ESP32 Arduino C++ firmware (sixth_sense.ino)
+├── hardware/
+│   ├── altium/                     # Altium project, schematic (.SchDoc), PCB (.PcbDoc)
+│   └── fabrication/
+│       ├── bom/                    # Final PCB Bill of Materials (CSV)
+│       └── gerbers/                # Gerber X2 fabrication & drill files
+├── mechanical/
+│   └── solidworks/                 # SolidWorks assemblies, parts, drawings, STEP models
+├── media/                          # Prototype photos, CAD renders, and PCB views
+│   └── pcb/
+├── simulation/
+│   └── ltspice/                    # LTspice circuit simulation schematic (.asc)
+├── .gitignore
 └── README.md
 ```
 
 ---
 
-# Design Philosophy
+## Future Improvements (v2 Roadmap)
 
-Rather than overwhelming cyclists with screens, sounds, and unnecessary distractions...
-
-Sixth Sense quietly augments the rider's natural awareness.
-
-It becomes an extension of instinct.
-
-Not another gadget.
+* **Integrated 2S USB-C BMS:** Replace the removable 18650 sled with onboard 2S charge/protection circuitry and a sealed USB-C port.
+* **BLE Radar Profile:** Enable Bluetooth Low Energy on Core 0 to broadcast standard cycling radar telemetry to existing head units alongside haptic alerts.
+* **Full SMD Consolidation:** Integrate the buck regulator IC and USB-to-UART bridge directly onto the main PCB to shrink the central enclosure footprint.
 
 ---
 
-# Future Vision
+## Team — Group Sixth Sense
 
-- Smartphone Integration
-- Bluetooth Connectivity
-- Companion Mobile Application
-- USB-C Charging
-- Waterproof Housing
-- Miniaturized PCB
-- AI-based Traffic Behaviour Analysis
-- Commercial Manufacturing
+| Member | Index | Contributions |
+|---|---|---|
+| **H.R.A.I. Jayasinghe** *(Team Lead)* | 240275K | System Architecture, Schematic & PCB Design, Component Selection, Soldering, Testing & Debugging, Documentation |
+| **T.U. Dambarage** | 240082P | Schematic Design, Rear & Central Enclosures, Algorithm Optimization, Firmware, Testing & Debugging, Documentation |
+| **S.N. Jayasooriya** | 240284L | Schematic & PCB Design, Sensor & Hardware Debugging, Firmware, Testing & Debugging, Documentation |
+| **A.Y.D. Perera** | 240495J | Schematic Design, Haptic & Central Enclosures, Component Procurement, Soldering, Testing & Debugging, Documentation |
 
----
-
-# Gallery
-
-| | |
-|---|---|
-| ![](assets/gallery/1.jpg) | ![](assets/gallery/2.jpg) |
-| ![](assets/gallery/3.jpg) | ![](assets/gallery/4.jpg) |
-
----
-
-# Development Team
-
-| Member | Contribution |
-|---------|--------------|
-| H.R.A.I. Jayasinghe | Electronics • PCB • System Design |
-| T.U. Dambarage | Firmware • Algorithms • Mechanical Design |
-| S.N. Jayasooriya | PCB • Firmware • Testing |
-| A.Y.D. Perera | Schematic Design • Mechanical Design • Assembly |
-
-<img width="398" height="451" alt="Team_Sixth_Sense" src="https://github.com/user-attachments/assets/51afc58e-38a6-479b-b9fc-0ebb1ce4547d" />
-
-
-From Left to Right => A.Y.D. Perera, H.R.A.I. Jayasinghe, T.U. Dambarage,  S.N. Jayasooriya
-
-
-# Acknowledgements
-
-Department of Electronic and Telecommunication Engineering
-
-University of Moratuwa
-
-Engineering Design Project
-
----
-
-<div align="center">
-
-## ⭐ If you like this project, consider giving it a Star.
-
-*"Making cycling safer, one vibration at a time."*
-
-</div>
+<p align="center">
+  <img src="media/team_sixth_sense.png" width="380" alt="Team Sixth Sense">
+  <br>
+  <sub>Left to right: A.Y.D. Perera, H.R.A.I. Jayasinghe, T.U. Dambarage, S.N. Jayasooriya</sub>
+</p>
